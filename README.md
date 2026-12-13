@@ -1,4 +1,4 @@
-# QueueFlow
+# QueueDesk
 
 Sistema full stack para gerenciamento de filas de atendimento em tempo real: senhas, guichês e o andamento da fila atualizados instantaneamente via WebSocket, com painel administrativo, tela operacional de atendimento e rotas públicas de totem e display.
 
@@ -28,7 +28,7 @@ As capturas são reais, geradas pela suíte E2E em navegador (`frontend/e2e/scre
 
 ## Sobre o projeto
 
-O QueueFlow foi desenvolvido para organizar o fluxo de atendimento de estabelecimentos, permitindo controlar senhas, guichês e o andamento da fila por meio de uma aplicação web, com atualização em tempo real entre as telas.
+O QueueDesk foi desenvolvido para organizar o fluxo de atendimento de estabelecimentos, permitindo controlar senhas, guichês e o andamento da fila por meio de uma aplicação web, com atualização em tempo real entre as telas.
 
 ## Perfis de acesso
 
