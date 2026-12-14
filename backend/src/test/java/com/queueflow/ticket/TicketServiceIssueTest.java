@@ -1,6 +1,7 @@
 package com.queueflow.ticket;
 
 import com.queueflow.common.ApiException;
+import com.queueflow.common.BusinessClock;
 import com.queueflow.counter.CounterRepository;
 import com.queueflow.event.TicketEvent;
 import com.queueflow.event.TicketEventRepository;
@@ -33,6 +34,8 @@ import static org.mockito.Mockito.*;
 @MockitoSettings(strictness = Strictness.LENIENT)
 class TicketServiceIssueTest {
 
+    private static final LocalDate BUSINESS_DAY = LocalDate.of(2026, 1, 15);
+
     @Mock TicketRepository tickets;
     @Mock DailySequenceRepository sequences;
     @Mock PriorityDailySequenceRepository prioritySequences;
@@ -42,13 +45,15 @@ class TicketServiceIssueTest {
     @Mock TicketEventRepository events;
     @Mock PrioritySettingsRepository settings;
     @Mock WsPublisher ws;
+    @Mock BusinessClock clock;
 
     TicketService service;
     Queue queueA;
 
     @BeforeEach
     void setup() {
-        service = new TicketService(tickets, sequences, prioritySequences, queues, counters, users, events, settings, ws, new com.queueflow.common.BusinessClock());
+        when(clock.today()).thenReturn(BUSINESS_DAY);
+        service = new TicketService(tickets, sequences, prioritySequences, queues, counters, users, events, settings, ws, clock);
         queueA = Queue.builder().id(7L).name("Atendimento").prefix("A").active(true).build();
         when(queues.findById(7L)).thenReturn(Optional.of(queueA));
         when(tickets.save(any())).thenAnswer(inv -> inv.getArgument(0));
@@ -57,7 +62,7 @@ class TicketServiceIssueTest {
 
     @Test
     void normalTicketUsesQueuePrefixAndIncrementsSequence() {
-        when(sequences.lockRow(7L, LocalDate.now())).thenReturn(seq(7L, LocalDate.now(), 4));
+        when(sequences.lockRow(7L, BUSINESS_DAY)).thenReturn(seq(7L, BUSINESS_DAY, 4));
 
         Ticket t = service.issue(7L, Ticket.PriorityType.NORMAL);
 
@@ -65,14 +70,14 @@ class TicketServiceIssueTest {
         assertEquals("A005", t.getDisplayCode());
         assertEquals(Ticket.Status.WAITING, t.getStatus());
         assertEquals(Ticket.PriorityType.NORMAL, t.getPriorityType());
-        verify(sequences).ensureRow(7L, LocalDate.now());
+        verify(sequences).ensureRow(7L, BUSINESS_DAY);
         verify(prioritySequences, never()).ensureRow(any());
     }
 
     @Test
     void firstTicketOfTheDayStartsAtOne() {
         // a fresh row for a new day means the previous day's counter is irrelevant (daily reset)
-        when(sequences.lockRow(7L, LocalDate.now())).thenReturn(seq(7L, LocalDate.now(), 0));
+        when(sequences.lockRow(7L, BUSINESS_DAY)).thenReturn(seq(7L, BUSINESS_DAY, 0));
 
         Ticket t = service.issue(7L, Ticket.PriorityType.NORMAL);
 
@@ -84,23 +89,23 @@ class TicketServiceIssueTest {
     void sequencesArePerQueue() {
         Queue queueB = Queue.builder().id(8L).name("Exames").prefix("B").active(true).build();
         when(queues.findById(8L)).thenReturn(Optional.of(queueB));
-        when(sequences.lockRow(8L, LocalDate.now())).thenReturn(seq(8L, LocalDate.now(), 9));
+        when(sequences.lockRow(8L, BUSINESS_DAY)).thenReturn(seq(8L, BUSINESS_DAY, 9));
 
         Ticket t = service.issue(8L, Ticket.PriorityType.NORMAL);
 
         assertEquals("B010", t.getDisplayCode());
-        verify(sequences).lockRow(8L, LocalDate.now());
+        verify(sequences).lockRow(8L, BUSINESS_DAY);
     }
 
     @Test
     void priorityTicketUsesSharedEstablishmentWideSequence() {
-        when(prioritySequences.lockRow(LocalDate.now())).thenReturn(prioritySeq(LocalDate.now(), 2));
+        when(prioritySequences.lockRow(BUSINESS_DAY)).thenReturn(prioritySeq(BUSINESS_DAY, 2));
 
         Ticket t = service.issue(7L, Ticket.PriorityType.PRIORITY);
 
         assertEquals(3, t.getNumber());
         assertEquals("P003", t.getDisplayCode());
-        verify(prioritySequences).ensureRow(LocalDate.now());
+        verify(prioritySequences).ensureRow(BUSINESS_DAY);
         // priority numbering must NOT consume the queue's normal sequence
         verify(sequences, never()).lockRow(any(), any());
     }
@@ -123,7 +128,7 @@ class TicketServiceIssueTest {
 
     @Test
     void issuancePublishesWsEventAndAuditEvent() {
-        when(sequences.lockRow(7L, LocalDate.now())).thenReturn(seq(7L, LocalDate.now(), 0));
+        when(sequences.lockRow(7L, BUSINESS_DAY)).thenReturn(seq(7L, BUSINESS_DAY, 0));
 
         service.issue(7L, Ticket.PriorityType.NORMAL);
 
