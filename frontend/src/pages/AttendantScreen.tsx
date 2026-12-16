@@ -110,7 +110,7 @@ export default function AttendantScreen() {
   return (
     <div className="attendant-page">
       <header className="attendant-top">
-        <strong>QueueFlow · Atendimento</strong>
+        <strong>QueueDesk · Atendimento</strong>
         <div className="spacer" />
         <span>{user?.name}</span>
         <button className="btn small ghost" onClick={logout}>Sair</button>

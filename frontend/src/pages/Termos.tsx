@@ -8,7 +8,7 @@ export default function Termos() {
         <p className="muted">Última atualização: 12 de setembro de 2026 · versão 1.0</p>
 
         <h2>1. Finalidade e aceitação</h2>
-        <p>O QueueFlow é uma aplicação de demonstração para gerenciamento de filas de atendimento. Ao utilizar o sistema, você concorda com estes termos.</p>
+        <p>O QueueDesk é uma aplicação de demonstração para gerenciamento de filas de atendimento. Ao utilizar o sistema, você concorda com estes termos.</p>
 
         <h2>2. Contas de acesso</h2>
         <p>As telas operacionais (administração e atendimento) exigem conta com papel apropriado. As senhas emitidas pelo totem e o painel de exibição são públicos e não exigem cadastro.</p>

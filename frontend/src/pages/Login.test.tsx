@@ -35,7 +35,7 @@ describe('Login', () => {
 
   it('renderiza o formulário de acesso', async () => {
     renderLogin()
-    expect(await screen.findByRole('heading', { name: 'QueueFlow' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'QueueDesk' })).toBeInTheDocument()
     expect(screen.getByLabelText('Email')).toBeRequired()
     expect(screen.getByLabelText('Senha')).toBeRequired()
     expect(screen.getByRole('button', { name: 'Entrar' })).toBeEnabled()
