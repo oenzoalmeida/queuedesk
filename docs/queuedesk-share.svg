@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c2738"/><stop offset="1" stop-color="#0b152a"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="70" y="106" width="62" height="7" rx="3.5" fill="#34bde3"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="68" y="220" fill="#ebe4ff" font-size="32" font-weight="bold">ATENDIMENTO EM TEMPO REAL</text>
+    <text x="64" y="328" fill="#fff" font-size="96" font-weight="bold">QueueDesk</text>
+    <text x="70" y="392" fill="#d9d5ed" font-size="31">Senhas do totem ao guichê,</text>
+    <text x="70" y="435" fill="#d9d5ed" font-size="31">com atualização no painel público.</text>
+    <text x="70" y="547" fill="#b4a5de" font-size="24">Enzo Almeida</text>
+  </g>
+  <g>
+    <rect x="731" y="137" width="399" height="351" rx="25" fill="#121e32" stroke="#495078" stroke-width="2"/>
+    <rect x="762" y="182" width="173" height="14" rx="7" fill="#34bde3"/>
+    <g fill="#182b43">
+      <rect x="761" y="223" width="339" height="65" rx="13"/>
+      <rect x="761" y="301" width="339" height="65" rx="13"/>
+      <rect x="761" y="379" width="339" height="65" rx="13"/>
+    </g>
+    <g fill="none" stroke="#4acced" stroke-width="3">
+      <rect x="781" y="245" width="20" height="20" rx="4"/>
+      <rect x="781" y="323" width="20" height="20" rx="4"/>
+      <rect x="781" y="401" width="20" height="20" rx="4"/>
+      <path d="m785 254 5 5 8-10"/>
+    </g>
+    <g fill="#a5aed5">
+      <rect x="820" y="252" width="222" height="7" rx="3.5"/>
+      <rect x="820" y="330" width="185" height="7" rx="3.5"/>
+      <rect x="820" y="408" width="210" height="7" rx="3.5"/>
+    </g>
+  </g>
+</svg>
