@@ -54,7 +54,7 @@ test('capturas das telas para documentação', async ({ page, request, browser }
   await page.getByLabel(/e-?mail/i).fill(ADMIN.email)
   await page.getByLabel('Senha', { exact: true }).fill(ADMIN.password)
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await expect(page).toHaveTitle('Dashboard · QueueFlow')
+  await expect(page).toHaveTitle('Dashboard · QueueDesk')
   await page.getByText('Senhas hoje').waitFor()
   await page.screenshot({ path: `${DIR}/02-dashboard.png` })
 
