@@ -34,7 +34,7 @@ export default function Login() {
       <div className="login-shell">
         <aside className="login-brand">
           <span className="login-brand-ticket" aria-hidden="true">A012</span>
-          <h1>QueueFlow</h1>
+          <h1>QueueDesk</h1>
           <p className="login-brand-tag">Gerenciamento de filas e senhas</p>
           <div className="login-ticket" aria-hidden="true">
             <div className="login-ticket-top">

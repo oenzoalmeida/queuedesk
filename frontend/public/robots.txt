@@ -1,4 +1,4 @@
-# QueueFlow
+# QueueDesk
 # O frontend público inclui totem (/totem), display (/display) e páginas legais.
 # Áreas autenticadas (admin/atendente) não devem ser indexadas.
 
