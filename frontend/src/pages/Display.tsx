@@ -69,7 +69,7 @@ export default function Display() {
   return (
     <div className="display-page">
       <header className="display-top">
-        <span className="brand-mini">QueueFlow</span>
+        <span className="brand-mini">QueueDesk</span>
         <span className="display-top-right">
           {!sound.enabled && (
             <button className="sound-btn" onClick={sound.enable} title="Ativar som de chamada">

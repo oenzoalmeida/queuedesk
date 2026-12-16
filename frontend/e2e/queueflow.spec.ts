@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { test, expect, type APIRequestContext } from '@playwright/test'
 import { loginAdmin } from './admin-fixture'
 
@@ -11,7 +12,7 @@ import { loginAdmin } from './admin-fixture'
  */
 
 const API = process.env.E2E_API_URL ?? 'http://localhost:8080/api'
-const ATT = { name: 'Ana E2E', email: 'ana-e2e@test.io', temp: 'SenhaTemp1234', final: 'SenhaAna12345' }
+const ATT = { name: 'Ana E2E', email: `atendimento-${randomUUID()}@example.test`, temp: `Tmp!9${randomUUID()}`, final: `End!9${randomUUID()}` }
 
 async function seedScenario(req: APIRequestContext) {
   const queue = await req.post(`${API}/queues`, { data: { name: 'Atendimento Geral E2E', prefix: 'G' } })
@@ -41,17 +42,17 @@ test('totem emite, atendente chama e display atualiza em tempo real', async ({ p
 
   // login admin pela interface: título da aba e dashboard com indicadores reais
   await page.goto('/login')
-  await expect(page).toHaveTitle('Entrar · QueueFlow')
+  await expect(page).toHaveTitle('Entrar · QueueDesk')
   await page.getByLabel(/e-?mail/i).fill(admin.email)
   await page.getByLabel('Senha', { exact: true }).fill(admin.password)
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await expect(page).toHaveTitle('Dashboard · QueueFlow')
+  await expect(page).toHaveTitle('Dashboard · QueueDesk')
   await expect(page.getByText('Senhas hoje')).toBeVisible()
 
   // totem (público, sem login): emissão com prevenção de duplo envio
   const totem = await browser.newPage()
   await totem.goto('/totem')
-  await expect(totem).toHaveTitle('Totem de senhas · QueueFlow')
+  await expect(totem).toHaveTitle('Totem de senhas · QueueDesk')
   await totem.getByRole('button', { name: /Atendimento Geral E2E/ }).click()
   const issue = totem.getByRole('button', { name: 'Emitir minha senha' })
   await issue.click()
@@ -61,7 +62,7 @@ test('totem emite, atendente chama e display atualiza em tempo real', async ({ p
   // display público aberto ANTES da chamada: precisa atualizar sozinho (WebSocket)
   const display = await browser.newPage()
   await display.goto('/display')
-  await expect(display).toHaveTitle('Painel de chamadas · QueueFlow')
+  await expect(display).toHaveTitle('Painel de chamadas · QueueDesk')
   await expect(display.getByText('Aguardando chamadas')).toBeVisible()
 
   // atendente em contexto próprio (sessão separada da do admin); o provisionamento
@@ -70,7 +71,7 @@ test('totem emite, atendente chama e display atualiza em tempo real', async ({ p
   await provisionAttendant(attCtx.request)
   const att = await attCtx.newPage()
   await att.goto('/attendant')
-  await expect(att).toHaveTitle('Atendimento · QueueFlow')
+  await expect(att).toHaveTitle('Atendimento · QueueDesk')
   await att.getByLabel('Escolha seu guichê').selectOption({ label: 'Guichê 1' })
   await att.getByRole('button', { name: 'Entrar no guichê' }).click()
   await att.getByRole('button', { name: 'CHAMAR PRÓXIMO' }).click()

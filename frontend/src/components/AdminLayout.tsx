@@ -27,7 +27,7 @@ export default function AdminLayout() {
       </button>
       <aside id="admin-sidebar" className={`sidebar ${open ? 'open' : ''}`}>
         <div className="brand">
-          <ListOrdered size={20} /> QueueFlow
+          <ListOrdered size={20} /> QueueDesk
         </div>
         <nav>
           {links.map(({ to, label, icon: Icon }) => (

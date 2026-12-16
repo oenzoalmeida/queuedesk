@@ -35,7 +35,7 @@ describe('Login', () => {
 
   it('renderiza o formulário de acesso', async () => {
     renderLogin()
-    expect(await screen.findByRole('heading', { name: 'QueueFlow' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'QueueDesk' })).toBeInTheDocument()
     expect(screen.getByLabelText('Email')).toBeRequired()
     expect(screen.getByLabelText('Senha')).toBeRequired()
     expect(screen.getByRole('button', { name: 'Entrar' })).toBeEnabled()
@@ -46,9 +46,10 @@ describe('Login', () => {
     renderLogin()
     const user = userEvent.setup()
     await user.type(screen.getByLabelText('Email'), 'a@b.com')
-    await user.type(screen.getByLabelText('Senha'), 'qualquer-coisa')
+    const testPassword = `Mock!9${crypto.randomUUID()}`
+    await user.type(screen.getByLabelText('Senha'), testPassword)
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
     expect(await screen.findByText('Credenciais inválidas')).toBeInTheDocument()
-    expect(postMock).toHaveBeenCalledWith('/auth/login', { email: 'a@b.com', password: 'qualquer-coisa' })
+    expect(postMock).toHaveBeenCalledWith('/auth/login', { email: 'a@b.com', password: testPassword })
   })
 })

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { test, expect } from '@playwright/test'
 import { loginAdmin } from './admin-fixture'
 
@@ -47,7 +48,7 @@ test('capturas das telas para documentação', async ({ page, request, browser }
   await page.getByLabel(/e-?mail/i).fill(admin.email)
   await page.getByLabel('Senha', { exact: true }).fill(admin.password)
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await expect(page).toHaveTitle('Dashboard · QueueFlow')
+  await expect(page).toHaveTitle('Dashboard · QueueDesk')
   await page.getByText('Senhas hoje').waitFor()
   await page.screenshot({ path: `${DIR}/02-dashboard.png` })
 
@@ -65,20 +66,16 @@ test('capturas das telas para documentação', async ({ page, request, browser }
   await display.getByRole('heading', { name: 'Últimas chamadas' }).waitFor()
 
   // atendente com senha em atendimento (também alimenta o display via WebSocket)
-  const attCreds = { name: 'Bia E2E', email: 'bia-e2e@test.io', temp: 'SenhaTemp1234', final: 'SenhaBia12345' }
+  const attCreds = { name: 'Bia E2E', email: `atendimento-${randomUUID()}@example.test`, temp: `Tmp!9${randomUUID()}`, final: `End!9${randomUUID()}` }
   const mk = await request.post(`${API}/users`, { data: { name: attCreds.name, email: attCreds.email, password: attCreds.temp } })
   const attCtx = await browser.newContext()
-  if (mk.ok()) {
-    const login = await attCtx.request.post(`${API}/auth/login`, { data: { email: attCreds.email, password: attCreds.temp } })
-    expect(login.ok()).toBeTruthy()
-    const changed = await attCtx.request.post(`${API}/auth/change-password`, {
-      data: { currentPassword: attCreds.temp, newPassword: attCreds.final },
-    })
-    expect(changed.ok()).toBeTruthy()
-  } else {
-    const login = await attCtx.request.post(`${API}/auth/login`, { data: { email: attCreds.email, password: attCreds.final } })
-    expect(login.ok()).toBeTruthy()
-  }
+  expect(mk.ok()).toBeTruthy()
+  const login = await attCtx.request.post(`${API}/auth/login`, { data: { email: attCreds.email, password: attCreds.temp } })
+  expect(login.ok()).toBeTruthy()
+  const changed = await attCtx.request.post(`${API}/auth/change-password`, {
+    data: { currentPassword: attCreds.temp, newPassword: attCreds.final },
+  })
+  expect(changed.ok()).toBeTruthy()
   const att = await attCtx.newPage()
   await att.goto('/attendant')
   // tolerância: se a atendente já tiver um guichê (rerodada local), a tela abre

@@ -38,7 +38,7 @@ export default function ChangePassword() {
   return (
     <main className="login-page">
       <form className="login-card" onSubmit={submit}>
-        <h1>QueueFlow</h1>
+        <h1>QueueDesk</h1>
         <p className="muted">Troca de senha obrigatória no primeiro acesso</p>
         {error && <div className="alert error">{error}</div>}
         <label htmlFor="cp-current">Senha temporária</label>
