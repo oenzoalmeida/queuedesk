@@ -1,6 +1,6 @@
-# Design System do QueueFlow
+# Design System do QueueDesk
 
-O design system do QueueFlow é implementado em CSS puro (`frontend/src/styles.css`),
+O design system do QueueDesk é implementado em CSS puro (`frontend/src/styles.css`),
 sem biblioteca de componentes. Esta página documenta os tokens e os padrões
 reutilizáveis para manter as telas consistentes.
 

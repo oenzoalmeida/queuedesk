@@ -66,7 +66,7 @@ public class BootstrapDataRunner implements CommandLineRunner {
             admin.setPasswordHash(encoder.encode(adminPassword));
             admin.setMustChangePassword(true);
             users.save(admin);
-            log.info("QueueFlow bootstrap synced admin demo password from environment");
+            log.info("QueueDesk bootstrap synced admin demo password from environment");
         }
 
         users.findByEmailIgnoreCase(attendantEmail).orElseGet(() ->
@@ -81,7 +81,7 @@ public class BootstrapDataRunner implements CommandLineRunner {
 
         if (establishments.count() == 0) {
             establishments.save(Establishment.builder()
-                    .name("QueueFlow Demo")
+                    .name("QueueDesk Demo")
                     .createdAt(Instant.now())
                     .build());
         }
@@ -96,7 +96,7 @@ public class BootstrapDataRunner implements CommandLineRunner {
             counters.save(Counter.builder().name("Guichê 02").active(true).createdAt(Instant.now()).build());
         }
 
-        log.info("QueueFlow bootstrap completed successfully");
+        log.info("QueueDesk bootstrap completed successfully");
     }
 
     private void validateCredentials() {
@@ -104,10 +104,10 @@ public class BootstrapDataRunner implements CommandLineRunner {
                 || attendantEmail == null || attendantEmail.isBlank()
                 || adminPassword == null || adminPassword.length() < 12
                 || attendantPassword == null || attendantPassword.length() < 12) {
-            throw new IllegalStateException("QueueFlow bootstrap credentials are missing or too short");
+            throw new IllegalStateException("QueueDesk bootstrap credentials are missing or too short");
         }
         if (adminEmail.equalsIgnoreCase(attendantEmail)) {
-            throw new IllegalStateException("QueueFlow bootstrap emails must be different");
+            throw new IllegalStateException("QueueDesk bootstrap emails must be different");
         }
     }
 }
