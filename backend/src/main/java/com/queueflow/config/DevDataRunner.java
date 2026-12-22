@@ -33,7 +33,7 @@ public class DevDataRunner implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (users.count() > 0) return;
-        establishments.save(Establishment.builder().name("Clínica QueueFlow").createdAt(Instant.now()).build());
+        establishments.save(Establishment.builder().name("Clínica QueueDesk").createdAt(Instant.now()).build());
         users.save(User.builder().name("Admin Demo").email("admin@queueflow.local")
                 .passwordHash(encoder.encode("Admin123!")).role(User.Role.ADMIN).active(true)
                 .createdAt(Instant.now()).build());
